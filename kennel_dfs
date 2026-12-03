@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+import os
+import sys
+
+if len(sys.argv) not in (2,3):
+    raise ValueError("Need 1 or 2 arguments")
+
+in_name = sys.argv[1]
+out_name = sys.argv[-1]
+username = "akeley98"
+
+scp_args = (
+    "scp",
+    "-J",
+    f"{username}@jump.csail.mit.edu",
+    in_name,
+    f"{username}@kennel.csail.mit.edu:/data/cl/u/{username}/" + out_name)
+
+os.execvp("scp", scp_args)
