@@ -5,7 +5,7 @@ We require the `ninja` build tool (Ubuntu package `ninja-build`), `exocc`, and `
 
 TEMPORARY: we require `cutlass` cloned as a directory next to `sporkbench` (this directory); we should make this optional later.
 
-**Compile Exo:** `./sporkbench.py [source directory]` (e.g. `examples/Sm90a_gemm`)
+**Compile Exo:** `./sporkbench.py [source directory] [upload script]` (e.g. `examples/Sm90a_gemm` `kennel_dfs`)
 
 **Run CUDA:** `[source directory]/bin/sporkbench/run_sporkbench [data.json]`
 
@@ -14,7 +14,7 @@ TEMPORARY: we require `cutlass` cloned as a directory next to `sporkbench` (this
 For `Sm90a`, the middle step needs to be run remotely on `dogo` (or whatever machine that has H100s).
 So currently I don't automate running the full pipeline.
 
-You can specify the compilers with environment variables `EXO_NVCC`, `EXO_NVCC`, `EXO_CXX`, `EXO_NINJA`.
+You can specify the compilers with environment variables `EXO_NVCC`, `EXO_CXX`, `EXO_NINJA`.
 
 The environment variable `EXO_KITTENS` must be the `include/` directory of [ThunderKittens](https://github.com/HazyResearch/ThunderKittens)
 
