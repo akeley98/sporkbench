@@ -477,6 +477,7 @@ for cursor in starter_ring_smem_gemm.find_all("for cp_async_i in _:_"):
 
 starter_ring_smem_gemm = simplify(starter_ring_smem_gemm)
 add_case(starter_ring_smem_gemm)
+Sm80_f16_gemm = starter_ring_smem_gemm
 
 
 import json
